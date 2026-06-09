@@ -1,0 +1,132 @@
+/* =========================================================
+   Formulario de suscripción — El Heraldo Digital
+   Mobile First: una columna. Desktop: dos columnas.
+   ========================================================= */
+
+.subscribe-section {
+    background-color: #ffffff;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+}
+
+.subscribe-section__title {
+    font-family: var(--font-serif);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+}
+
+.subscribe-section__intro {
+    text-align: center;
+    color: var(--color-muted);
+    max-width: 600px;
+    margin: 0 auto 1.5rem;
+}
+
+/* ===== Grilla del formulario (mobile: 1 columna) ===== */
+.sub-form__grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+}
+
+/* Cada campo */
+.field {
+    display: flex;
+    flex-direction: column;
+}
+
+.field label {
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: var(--color-dark);
+    margin-bottom: 0.35rem;
+}
+
+.field input {
+    padding: 0.65rem 0.75rem;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(179, 0, 27, 0.12);
+}
+
+/* Mensaje de error debajo del campo */
+.field__error {
+    display: none;
+    color: var(--color-primary);
+    font-size: 0.8rem;
+    margin-top: 0.3rem;
+}
+
+/* Estado de error: se muestra el mensaje y se resalta el input */
+.field--error input {
+    border-color: var(--color-primary);
+    background-color: #fff5f6;
+}
+
+.field--error .field__error {
+    display: block;
+}
+
+/* ===== Botón de envío (centrado al final) ===== */
+.sub-form__actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.75rem;
+}
+
+.btn-submit {
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: bold;
+    padding: 0.75rem 2.5rem;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.btn-submit:hover {
+    background-color: #8c0015;
+}
+
+/* =========================================================
+   DESKTOP (≥ 768px): dos columnas
+   ========================================================= */
+@media (min-width: 768px) {
+    .subscribe-section {
+        padding: 2.5rem;
+    }
+
+    .subscribe-section__title {
+        font-size: 2.2rem;
+    }
+
+    /* Dos columnas: los campos se reparten en filas de a dos */
+    .sub-form__grid {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 1.25rem 2rem;
+    }
+
+    .field {
+        flex: 1 1 calc(50% - 1rem);
+    }
+
+    /* El botón ocupa todo el ancho y queda centrado al final */
+    .sub-form__actions {
+        margin-top: 2rem;
+    }
+}
